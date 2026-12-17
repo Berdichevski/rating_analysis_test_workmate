@@ -1,32 +1,29 @@
-Скрипт для формирования отчётов по CSV с товарами.
+# Средний рейтинг товаров по брендам
 
-## Установка
+Консольная программа читает один или несколько CSV с товарами, считает средний рейтинг каждого бренда и выводит таблицу в порядке убывания рейтинга.
 
-```bash
-pip install -r requirements.txt
-```
-
-## Запуск
+## Пример
 
 ```bash
- python main.py --files inputs/products1.csv inputs/products2.csv --report average-rating
+python -m pip install -r requirements.txt
+python main.py --files inputs/products1.csv inputs/products2.csv --report average-rating
 ```
 
-Выводится таблица с брендами и их средним рейтингом по всем переданным файлам (сортировка по убыванию рейтинга).
+Входные файлы содержат столбцы `name`, `brand`, `price` и `rating`. Для двух файлов из папки [inputs](inputs) получаются такие средние рейтинги:
 
-## Архитектура и расширение
-
-Отчёты сделаны в виде классов (`ratings/reports/*`) и регистрируются в `ratings/reports/registry.py`.
-Чтобы добавить новый отчёт, нужно создать класс-наследник `Report` с определенным методом `build` и добавить его в `_REGISTRY`.
-
+| Бренд | Рейтинг |
+| --- | ---: |
+| apple | 4.55 |
+| samsung | 4.53 |
+| xiaomi | 4.37 |
 
 ## Тесты
 
 ```bash
-pytest -q --cov=ratings
+python -m pytest -q
 ```
 
-## Зависимости
+[Тесты](tests/test_average_rating.py) проверяют расчёт по двум CSV, сортировку и запуск отчёта через командную строку. Второй тест также проверяет, что `Apple` и `apple` попадают в одну группу.
 
-- `tabulate` — только для красивого вывода в консоль
-- Тесты: `pytest`, `pytest-cov`
+Реализация отчётов находится в [src/ratings/reports](src/ratings/reports). Чтобы добавить отчёт, реализуй метод `build` в классе-наследнике `Report` и зарегистрируй класс в `registry.py`.
+
